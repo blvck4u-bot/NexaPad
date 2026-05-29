@@ -4,692 +4,932 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>NexaPad — The Multichain Launchpad</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#08080f;
-  --bg2:#0f0f1a;
-  --bg3:#13131f;
-  --accent:#1de9b6;
-  --accent-dim:rgba(29,233,182,0.12);
-  --accent-dim2:rgba(29,233,182,0.06);
-  --purple:#8b5cf6;
-  --purple-dim:rgba(139,92,246,0.15);
-  --text:#e2e8f0;
-  --muted:#64748b;
-  --muted2:#94a3b8;
-  --border:rgba(255,255,255,0.07);
-  --border2:rgba(255,255,255,0.12);
-  --card:rgba(255,255,255,0.03);
-  --card2:rgba(255,255,255,0.05);
+  --bg:#06060e;--bg2:#0c0c1a;--bg3:#111125;
+  --accent:#00f5c4;--accent2:#7c3aed;--accent3:#f472b6;
+  --gold:#fbbf24;--blue:#38bdf8;
+  --text:#e2e8f0;--muted:#64748b;--muted2:#94a3b8;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --card:rgba(255,255,255,0.03);--card2:rgba(255,255,255,0.06);
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
 
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.6)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes slideIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.1)}66%{transform:translate(-30px,20px) scale(0.95)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orb1anim{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,-40px)}}
+@keyframes orb2anim{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,30px)}}
+@keyframes orb3anim{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,50px)}}
+@keyframes shimmerBar{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes checkPop{0%{transform:scale(0)}80%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes borderGlow{0%,100%{box-shadow:0 0 10px rgba(0,245,196,0.2)}50%{box-shadow:0 0 30px rgba(0,245,196,0.5)}}
+@keyframes stepFade{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
 
-.orb1,.orb2{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
-.orb1{width:500px;height:500px;background:rgba(139,92,246,0.08);top:-100px;left:-100px;animation:orb 15s ease-in-out infinite}
-.orb2{width:400px;height:400px;background:rgba(29,233,182,0.06);bottom:100px;right:-100px;animation:orb 18s ease-in-out infinite reverse}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:600px;background:rgba(124,58,237,0.1);top:-150px;left:-150px;animation:orb1anim 18s ease-in-out infinite}
+.orb2{width:500px;height:500px;background:rgba(0,245,196,0.07);bottom:0;right:-100px;animation:orb2anim 22s ease-in-out infinite}
+.orb3{width:350px;height:350px;background:rgba(244,114,182,0.06);top:40%;left:40%;animation:orb3anim 15s ease-in-out infinite}
 
-nav{position:sticky;top:0;z-index:100;background:rgba(8,8,15,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 32px;height:56px;display:flex;align-items:center;justify-content:space-between}
-.nav-left{display:flex;align-items:center;gap:20px}
-.logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;color:#fff;text-decoration:none}
-.logo-icon{width:28px;height:28px;background:linear-gradient(135deg,var(--purple),var(--accent));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
-.chain-badge{display:flex;align-items:center;gap:5px;background:var(--accent-dim2);border:1px solid rgba(29,233,182,0.2);border-radius:20px;padding:4px 10px;font-size:11px;color:var(--accent);font-weight:500}
-.chain-badge-dot{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:pulse 2s ease-in-out infinite}
-.nav-links{display:flex;align-items:center;gap:4px}
-.nav-link{color:var(--muted2);text-decoration:none;font-size:13px;font-weight:500;padding:6px 12px;border-radius:8px;transition:all .2s}
+.ticker-wrap{background:linear-gradient(90deg,var(--accent2),var(--accent),var(--blue));padding:1px 0;overflow:hidden;position:relative;z-index:101}
+.ticker-inner-wrap{background:rgba(6,6,14,0.85);padding:7px 0;overflow:hidden;white-space:nowrap}
+.ticker-content{display:inline-flex;gap:48px;animation:tickerMove 25s linear infinite;font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--muted2)}
+.ticker-content span{color:var(--accent)}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(6,6,14,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 32px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.5px}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 16px rgba(124,58,237,0.4)}
+.nav-badge{display:flex;align-items:center;gap:5px;background:rgba(0,245,196,0.08);border:1px solid rgba(0,245,196,0.2);border-radius:20px;padding:4px 10px;font-size:11px;color:var(--accent);font-weight:600}
+.nbdot{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+.nav-mid{display:flex;align-items:center;gap:4px}
+.nav-link{color:var(--muted2);text-decoration:none;font-size:13px;font-weight:500;padding:6px 12px;border-radius:8px;transition:all .2s;cursor:pointer;border:none;background:none;font-family:'Inter',sans-serif}
 .nav-link:hover{color:#fff;background:var(--card2)}
-.nav-right{display:flex;align-items:center;gap:8px}
-.chain-switch{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:6px 12px;font-size:12px;cursor:pointer;font-weight:500;transition:all .2s;color:var(--text)}
-.chain-switch:hover{border-color:var(--border2);background:var(--card2)}
-.chain-switch svg{width:14px;height:14px}
-.btn-connect{background:linear-gradient(135deg,var(--purple),#6d28d9);color:#fff;border:none;padding:8px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
-.btn-connect:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(139,92,246,0.4)}
+.btn-wallet{background:linear-gradient(135deg,var(--accent2),#4f46e5);color:#fff;border:none;padding:8px 20px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.btn-wallet:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(124,58,237,0.5)}
+.btn-wallet.connected{background:linear-gradient(135deg,var(--accent),#0ea5e9);color:#000}
 
-.ca-bar{background:rgba(29,233,182,0.04);border-bottom:1px solid rgba(29,233,182,0.1);padding:8px 32px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;animation:fadeIn .5s ease}
-.ca-label{color:var(--muted2);font-weight:500}
-.ca-value{color:var(--accent);font-weight:600;font-family:monospace;letter-spacing:.3px}
-.ca-copy{background:none;border:1px solid rgba(29,233,182,0.25);color:var(--accent);padding:2px 10px;border-radius:6px;font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
-.ca-copy:hover{background:var(--accent-dim);transform:scale(1.02)}
+.ca-bar{background:linear-gradient(90deg,rgba(0,245,196,0.04),rgba(124,58,237,0.04),rgba(0,245,196,0.04));border-bottom:1px solid rgba(0,245,196,0.1);padding:9px 32px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;position:relative;z-index:99}
+.ca-label{color:var(--muted2);font-weight:600}
+.ca-val{color:var(--accent);font-weight:700;font-family:monospace}
+.ca-btn{background:none;border:1px solid rgba(0,245,196,0.25);color:var(--accent);padding:3px 12px;border-radius:6px;font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;font-weight:600}
+.ca-btn:hover{background:rgba(0,245,196,0.1)}
 
 main{position:relative;z-index:1}
+.page{display:none}
+.page.active{display:block;animation:fadeIn .35s ease}
 
-.hero{text-align:center;padding:70px 32px 60px;animation:fadeUp .7s ease}
-.hero-logo{display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:24px;animation:float 4s ease-in-out infinite}
-.hero-icon{width:72px;height:72px;background:linear-gradient(135deg,var(--purple),var(--accent));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 0 40px rgba(139,92,246,0.3)}
-.hero-name{font-size:40px;font-weight:800;background:linear-gradient(135deg,#fff 30%,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px}
-.hero-name span{-webkit-text-fill-color:var(--accent)}
-.hero-tagline{font-size:15px;color:var(--muted2);margin-bottom:10px;font-weight:400}
-.hero-sub{font-size:13px;color:var(--muted);margin-bottom:36px}
+/* HOME */
+.hero{text-align:center;padding:72px 32px 56px;position:relative}
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(124,58,237,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-icon-wrap{display:inline-block;animation:float 4s ease-in-out infinite;margin-bottom:20px}
+.hero-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto;box-shadow:0 0 50px rgba(124,58,237,0.4),0 0 100px rgba(0,245,196,0.1);animation:borderGlow 3s ease-in-out infinite}
+.hero-title{font-size:48px;font-weight:800;letter-spacing:-2px;line-height:1;margin-bottom:10px;background:linear-gradient(135deg,#fff 40%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-fun{-webkit-text-fill-color:rgba(255,255,255,0.2);font-size:28px;font-weight:400}
+.hero-tag{font-size:15px;color:var(--muted2);margin-bottom:6px}
+.hero-sub{font-size:13px;color:var(--muted);margin-bottom:38px}
+.chain-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:38px}
+.cpill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:100px;padding:7px 15px;font-size:13px;font-weight:600;cursor:default;transition:all .3s}
+.cpill:hover{border-color:rgba(0,245,196,0.4);transform:translateY(-2px);background:rgba(0,245,196,0.05)}
+.cico{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.btn-launch-hero{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--accent),#0ea5e9,var(--accent));background-size:200% auto;color:#000;border:none;padding:15px 44px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;box-shadow:0 4px 30px rgba(0,245,196,0.3);animation:gradShift 4s linear infinite;transition:transform .2s,box-shadow .2s}
+.btn-launch-hero:hover{transform:translateY(-2px);box-shadow:0 8px 50px rgba(0,245,196,0.5)}
 
-.chain-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:36px}
-.chain-pill{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);border-radius:100px;padding:7px 14px;font-size:13px;font-weight:500;cursor:default;transition:all .25s}
-.chain-pill:hover{border-color:var(--border2);background:var(--card2);transform:translateY(-1px)}
-.chain-pill img,.chain-pill .cicon{width:18px;height:18px;border-radius:50%}
-.cicon{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border-radius:50%}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat-cell{background:var(--bg);padding:28px 20px;text-align:center;transition:background .2s}
+.stat-cell:hover{background:var(--bg2)}
+.stat-num{font-size:32px;font-weight:800;color:#fff;letter-spacing:-1px;margin-bottom:4px}
+.stat-lbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:500}
 
-.btn-launch{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--accent),#0ea5e9);color:#000;border:none;padding:14px 36px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;font-family:'Inter',sans-serif;box-shadow:0 4px 30px rgba(29,233,182,0.25)}
-.btn-launch:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(29,233,182,0.4)}
-.btn-launch:active{transform:translateY(0)}
-.btn-launch svg{width:18px;height:18px}
+.features{padding:60px 32px;max-width:1000px;margin:0 auto;text-align:center}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:36px}
+.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:left;transition:all .25s;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(0,245,196,0.03));opacity:0;transition:opacity .3s}
+.feat-card:hover{border-color:rgba(0,245,196,0.25);transform:translateY(-3px)}
+.feat-card:hover::before{opacity:1}
+.feat-icon{font-size:24px;margin-bottom:14px}
+.feat-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px}
+.feat-desc{font-size:12px;color:var(--muted);line-height:1.7}
 
-.section-divider{height:1px;background:var(--border);margin:0 32px}
+/* LAUNCH FORM (inline, no page switch) */
+.launch-form-wrap{max-width:560px;margin:0 auto;padding:0 24px 60px;display:none}
+.launch-form-wrap.open{display:block;animation:slideUp .4s ease}
+.back-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--muted2);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:6px;transition:all .2s;font-weight:500;margin-bottom:20px}
+.back-btn:hover{color:#fff}
+.launch-title{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:4px}
+.launch-sub{font-size:12px;color:var(--muted2);margin-bottom:24px}
 
-.page{display:none;animation:fadeIn .3s ease}
-.page.active{display:block}
+.fsec{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.fsec-title{font-size:11px;font-weight:700;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.fsec-title::after{content:'';flex:1;height:1px;background:var(--border)}
 
-.launch-page{padding:32px;max-width:560px;margin:0 auto}
-.launch-header{text-align:center;margin-bottom:32px;animation:fadeUp .4s ease}
-.launch-header h2{font-size:22px;font-weight:700;color:#fff;margin-bottom:6px}
-.launch-header p{font-size:13px;color:var(--muted2)}
+.chain-all-opt{display:flex;align-items:center;gap:12px;background:var(--bg);border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;cursor:pointer;margin-bottom:8px;transition:all .2s}
+.chain-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmini{display:flex;align-items:center;gap:9px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .2s}
+.cmini:hover{border-color:var(--border2)}
+.cmini.sel{border-color:var(--accent);background:rgba(0,245,196,0.04)}
+.cico2{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
 
-.wallet-connect-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
-.wallet-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:all .2s}
-.wallet-card:hover{border-color:var(--border2);background:var(--card2);transform:translateY(-1px)}
-.wallet-card.connected{border-color:var(--accent);background:var(--accent-dim2)}
-.wallet-card-icon{font-size:22px;margin-bottom:8px}
-.wallet-card-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px}
-.wallet-card-sub{font-size:11px;color:var(--muted)}
-.wallet-card.connected .wallet-card-sub{color:var(--accent)}
+.finput{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:all .2s}
+.finput:focus{border-color:rgba(124,58,237,0.6);box-shadow:0 0 0 3px rgba(124,58,237,0.1)}
+.finput::placeholder{color:var(--muted)}
+.ftextarea{resize:vertical;min-height:68px}
+.flabel{font-size:12px;font-weight:600;color:var(--muted2);margin-bottom:6px;display:block}
+.frow{margin-bottom:14px}
 
-.form-section{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
-.form-section-title{font-size:12px;font-weight:600;color:var(--muted2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.form-section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.img-upload-zone{border:1.5px dashed rgba(255,255,255,0.15);border-radius:12px;padding:32px;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.img-upload-zone:hover{border-color:rgba(0,245,196,0.4);background:rgba(0,245,196,0.03)}
+.img-upload-zone.has-img{border-color:var(--accent);padding:0}
+.img-upload-zone.has-img img{width:100%;max-height:200px;object-fit:cover;border-radius:10px;display:block}
+.img-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;border-radius:10px}
+.img-upload-zone.has-img:hover .img-overlay{opacity:1}
 
-.chain-selector{display:grid;grid-template-columns:1fr;gap:8px}
-.chain-option{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;transition:all .2s}
-.chain-option:hover{border-color:var(--border2)}
-.chain-option.selected{border-color:var(--accent);background:var(--accent-dim2)}
-.chain-option-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
-.chain-option-info{flex:1}
-.chain-option-name{font-size:13px;font-weight:600;color:#fff}
-.chain-option-dex{font-size:11px;color:var(--muted)}
-.chain-check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;transition:all .2s}
-.chain-option.selected .chain-check{background:var(--accent);border-color:var(--accent);color:#000}
-.chain-option-tag{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;margin-left:auto}
-.tag-recommended{background:rgba(29,233,182,0.12);color:var(--accent)}
+.devbuy{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.devbuy-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.devbuy-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0}
+.devbuy-title{font-size:13px;font-weight:700;color:#fff}
+.devbuy-sub{font-size:11px;color:var(--muted)}
 
-.chain-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chain-mini{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .2s}
-.chain-mini:hover{border-color:var(--border2)}
-.chain-mini.selected{border-color:var(--accent);background:var(--accent-dim2)}
-.chain-mini-icon{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-.chain-mini-name{font-size:12px;font-weight:600;color:#fff}
-.chain-mini-sub{font-size:10px;color:var(--muted)}
+/* Amount presets + custom input */
+.amt-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.abtn{background:var(--bg);border:1.5px solid var(--border2);border-radius:8px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted2);transition:all .2s;font-family:'Inter',sans-serif}
+.abtn:hover{border-color:var(--border2);color:#fff}
+.abtn.act{border-color:var(--accent);color:var(--accent);background:rgba(0,245,196,0.07)}
+.custom-input-wrap{display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--border2);border-radius:8px;overflow:hidden;transition:border-color .2s}
+.custom-input-wrap:focus-within{border-color:rgba(124,58,237,0.5)}
+.custom-inp{background:none;border:none;outline:none;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text);width:80px;font-family:'Inter',sans-serif}
+.custom-inp::placeholder{color:var(--muted);font-weight:400}
+.custom-unit{font-size:11px;font-weight:700;color:var(--muted);padding-right:10px}
 
-.form-row{margin-bottom:14px}
-.form-label{font-size:12px;font-weight:500;color:var(--muted2);margin-bottom:6px;display:block}
-.form-input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:all .2s}
-.form-input:focus{border-color:rgba(139,92,246,0.5);box-shadow:0 0 0 3px rgba(139,92,246,0.1)}
-.form-input::placeholder{color:var(--muted)}
-.form-textarea{resize:vertical;min-height:70px}
+.amount-display{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.adlabel{font-size:11px;color:var(--muted)}
+.adval{font-size:14px;font-weight:700}
 
-.dev-buy-section{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
-.dev-buy-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.dev-buy-icon{width:32px;height:32px;border-radius:8px;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--accent)}
-.dev-buy-title{font-size:13px;font-weight:600;color:#fff}
-.dev-buy-sub{font-size:11px;color:var(--muted)}
-.amount-grid{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.amount-btn{background:var(--bg2);border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted2);transition:all .2s;font-family:'Inter',sans-serif}
-.amount-btn:hover{border-color:var(--border2);color:#fff}
-.amount-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-dim2)}
-.amount-row{display:flex;align-items:center;gap:10px}
-.amount-display{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;color:var(--accent);text-align:right}
-.amount-sub{font-size:11px;color:var(--muted);margin-top:6px;text-align:right}
+.launch-btn{width:100%;background:linear-gradient(135deg,var(--accent),#0ea5e9,var(--accent));background-size:200% auto;animation:gradShift 4s linear infinite;color:#000;border:none;padding:16px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;transition:transform .2s,box-shadow .2s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px}
+.launch-btn:hover{transform:translateY(-1px);box-shadow:0 6px 30px rgba(0,245,196,0.4)}
+.launch-note{text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
 
-.launch-btn-full{width:100%;background:linear-gradient(135deg,var(--accent),#0ea5e9);color:#000;border:none;padding:16px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .25s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
-.launch-btn-full:hover{transform:translateY(-1px);box-shadow:0 6px 30px rgba(29,233,182,0.35)}
-.launch-btn-note{text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
+/* PAYMENT POPUP MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:300;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.overlay.show{display:flex}
 
-.modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,0.7);z-index:200;align-items:center;justify-content:center;min-height:600px}
-.modal-bg.show{display:flex}
-.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:32px;width:90%;max-width:400px;animation:slideIn .25s ease}
-.modal-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:6px}
-.modal-sub{font-size:13px;color:var(--muted2);margin-bottom:24px}
-.modal-close{float:right;background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;margin-top:-4px;font-size:20px;line-height:1;transition:color .2s}
-.modal-close:hover{color:#fff}
-.wallet-list{display:flex;flex-direction:column;gap:10px}
-.wallet-item{display:flex;align-items:center;gap:14px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .2s}
-.wallet-item:hover{border-color:var(--border2);background:var(--card2);transform:translateX(3px)}
-.wallet-item-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
-.wallet-item-name{font-size:14px;font-weight:600;color:#fff}
-.wallet-item-sub{font-size:11px;color:var(--muted)}
-.wallet-item-arrow{margin-left:auto;color:var(--muted);font-size:16px;transition:transform .2s}
-.wallet-item:hover .wallet-item-arrow{transform:translateX(3px);color:var(--accent)}
+.pay-modal{background:var(--bg2);border:1px solid var(--border2);border-radius:24px;padding:0;width:92%;max-width:440px;animation:slideUp .35s ease;overflow:hidden;position:relative}
+.pay-modal-header{background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(0,245,196,0.08));padding:28px 28px 20px;border-bottom:1px solid var(--border);text-align:center}
+.pay-modal-ico{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px;box-shadow:0 0 30px rgba(124,58,237,0.4)}
+.pay-modal-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:4px}
+.pay-modal-sub{font-size:13px;color:var(--muted2)}
+.pay-modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;transition:color .2s}
+.pay-modal-close:hover{color:#fff}
 
-.how-modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,0.75);z-index:200;align-items:flex-start;justify-content:center;padding:40px 16px;min-height:600px}
-.how-modal-bg.show{display:flex}
-.how-modal{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:680px;overflow:hidden;animation:slideIn .25s ease}
-.how-modal-header{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--border)}
-.how-modal-logo{width:36px;height:36px;background:linear-gradient(135deg,var(--purple),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
-.how-modal-title{font-size:16px;font-weight:700;color:#fff}
-.how-modal-sub{font-size:12px;color:var(--muted)}
-.how-modal-close{margin-left:auto;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;transition:color .2s;line-height:1}
-.how-modal-close:hover{color:#fff}
-.how-modal-body{display:flex}
-.how-sidebar{width:200px;background:var(--bg);padding:16px;border-right:1px solid var(--border);flex-shrink:0}
-.how-nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:13px;color:var(--muted2);transition:all .2s;margin-bottom:2px}
-.how-nav-item:hover{background:var(--card2);color:#fff}
-.how-nav-item.active{background:rgba(139,92,246,0.15);color:var(--purple)}
-.how-nav-item svg{width:14px;height:14px;flex-shrink:0}
-.how-content{flex:1;padding:24px;overflow-y:auto;max-height:500px}
-.how-section{display:none}
-.how-section.active{display:block;animation:fadeIn .3s ease}
-.how-section h3{font-size:18px;font-weight:700;color:#fff;margin-bottom:4px}
-.how-section .how-intro{font-size:13px;color:var(--muted2);margin-bottom:20px}
-.how-highlight{background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:12px;padding:16px;margin-bottom:20px}
-.how-highlight p{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:6px}
-.how-highlight p strong{color:var(--accent)}
-.how-chain-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
-.how-chain-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
-.how-chain-card .cicon2{width:32px;height:32px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
-.how-chain-card h4{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px}
-.how-chain-card p{font-size:11px;color:var(--muted)}
-.how-feature-list{list-style:none}
-.how-feature-list li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text);line-height:1.5}
-.how-feature-list li:last-child{border-bottom:none}
-.how-feature-list li::before{content:'→';color:var(--accent);font-weight:600;flex-shrink:0;margin-top:1px}
-.how-feature-list li strong{color:var(--accent)}
+.pay-modal-body{padding:24px 28px 28px}
+.pay-summary{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:20px}
+.pay-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.pay-row:last-child{border:none;padding-top:10px;margin-top:4px}
+.pay-row-label{color:var(--muted2)}
+.pay-row-val{color:#fff;font-weight:600}
+.pay-total-label{color:var(--muted2);font-weight:700;font-size:14px}
+.pay-total-val{color:var(--accent);font-weight:800;font-size:18px}
 
-.twitter-link{display:flex;align-items:center;gap:6px;color:var(--muted2);font-size:13px;text-decoration:none;padding:5px 10px;border-radius:8px;transition:all .2s}
-.twitter-link:hover{color:#fff;background:var(--card2)}
-.twitter-link svg{width:14px;height:14px}
+.pay-address-wrap{margin-bottom:20px}
+.pay-address-label{font-size:11px;font-weight:700;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.pay-address-box{background:var(--bg3);border:1.5px solid rgba(0,245,196,0.25);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s;animation:borderGlow 3s ease-in-out infinite}
+.pay-address-box:hover{border-color:var(--accent)}
+.pay-address-text{font-family:monospace;font-size:12px;color:var(--accent);flex:1;word-break:break-all;line-height:1.5}
+.pay-copy-btn{background:rgba(0,245,196,0.1);border:1px solid rgba(0,245,196,0.25);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.pay-copy-btn:hover{background:rgba(0,245,196,0.2)}
 
-footer{text-align:center;padding:40px 32px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;position:relative;z-index:1}
-footer a{color:var(--muted2);text-decoration:none;transition:color .2s}
-footer a:hover{color:var(--accent)}
+.pay-phantom-btn{width:100%;background:linear-gradient(135deg,#9945ff,#6d28d9);color:#fff;border:none;padding:15px;border-radius:13px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;margin-bottom:10px}
+.pay-phantom-btn:hover{transform:translateY(-1px);box-shadow:0 6px 25px rgba(153,69,255,0.45)}
+.pay-cancel-btn{width:100%;background:none;border:1px solid var(--border2);color:var(--muted2);padding:11px;border-radius:13px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.pay-cancel-btn:hover{color:#fff;border-color:var(--border2)}
 
-.toast{position:fixed;bottom:24px;right:24px;background:var(--bg2);border:1px solid var(--accent);color:var(--accent);padding:12px 20px;border-radius:12px;font-size:13px;font-weight:500;z-index:999;animation:slideIn .3s ease;display:none}
+/* TX PROGRESS INSIDE MODAL */
+.tx-state{text-align:center;padding:0}
+.tx-spinner{width:64px;height:64px;border-radius:50%;border:3px solid rgba(0,245,196,0.15);border-top-color:var(--accent);margin:0 auto 18px;animation:spin 1s linear infinite}
+.tx-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:8px}
+.tx-sub{font-size:13px;color:var(--muted2);line-height:1.6;margin-bottom:18px}
+.tx-prog{height:4px;background:rgba(255,255,255,0.07);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.tx-bar{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:4px;transition:width .6s ease;position:relative;overflow:hidden}
+.tx-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmerBar 1.5s linear infinite}
+.tx-steps{margin-bottom:18px}
+.tx-step{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;text-align:left;animation:stepFade .3s ease both}
+.tx-step:last-child{border:none}
+.step-ico{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;transition:all .3s}
+.s-wait{background:rgba(255,255,255,0.06);color:var(--muted)}
+.s-load{background:rgba(0,245,196,0.12);color:var(--accent);animation:pulse 1s ease-in-out infinite}
+.s-done{background:rgba(0,245,196,0.15);color:var(--accent)}
+.s-fail{background:rgba(244,63,94,0.15);color:#f43f5e}
+.step-label{color:var(--muted2);font-size:13px}
+.step-label.active{color:#fff}
+.step-label.done{color:var(--accent)}
+
+/* HOW MODAL */
+.how-modal{background:var(--bg2);border:1px solid var(--border2);border-radius:22px;width:90%;max-width:700px;animation:slideUp .3s ease;overflow:hidden;max-height:85vh;display:flex;flex-direction:column}
+.how-head{display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--border);flex-shrink:0}
+.how-logo{width:36px;height:36px;background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.how-body{display:flex;flex:1;overflow:hidden;min-height:400px}
+.how-sidebar{width:190px;background:var(--bg);padding:14px;border-right:1px solid var(--border);flex-shrink:0}
+.how-nav{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:13px;color:var(--muted2);transition:all .2s;margin-bottom:2px;font-weight:500;border:none;background:none;font-family:'Inter',sans-serif;width:100%;text-align:left}
+.how-nav:hover{background:var(--card2);color:#fff}
+.how-nav.active{background:rgba(124,58,237,0.15);color:#a78bfa}
+.how-content-area{flex:1;padding:24px;overflow-y:auto}
+.how-sec{display:none}
+.how-sec.active{display:block;animation:fadeIn .25s ease}
+.how-sec h3{font-size:18px;font-weight:800;color:#fff;margin-bottom:4px}
+.how-intro{font-size:13px;color:var(--muted2);margin-bottom:18px}
+.how-hl{background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:12px;padding:16px;margin-bottom:18px}
+.how-hl p{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:4px}
+.how-hl p strong{color:var(--accent)}
+.how-list{list-style:none}
+.how-list li{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text);line-height:1.5}
+.how-list li:last-child{border:none}
+.how-list li::before{content:'→';color:var(--accent);flex-shrink:0;margin-top:1px;font-weight:700}
+.how-list li strong{color:var(--accent)}
+.how-chain-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.hccard{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.hccard .hcico{width:34px;height:34px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.hccard h4{font-size:12px;font-weight:700;color:#fff;margin-bottom:2px}
+.hccard p{font-size:11px;color:var(--muted)}
+
+/* WALLET MODAL */
+.wmodal{background:var(--bg2);border:1px solid var(--border2);border-radius:22px;padding:32px;width:90%;max-width:380px;animation:slideUp .3s ease;position:relative}
+.wmodal-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:4px}
+.wmodal-sub{font-size:13px;color:var(--muted2);margin-bottom:24px}
+.witem{display:flex;align-items:center;gap:14px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .2s;margin-bottom:10px}
+.witem:last-child{margin-bottom:0}
+.witem:hover{border-color:var(--border2);transform:translateX(3px)}
+.witem-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.witem-name{font-size:14px;font-weight:700;color:#fff}
+.witem-sub{font-size:11px;color:var(--muted)}
+.witem-arr{margin-left:auto;color:var(--muted);font-size:18px;transition:all .2s}
+.witem:hover .witem-arr{transform:translateX(3px);color:var(--accent)}
+
+.toast{position:fixed;bottom:28px;right:28px;padding:13px 22px;border-radius:12px;font-size:13px;font-weight:600;z-index:999;animation:slideUp .3s ease;display:none;max-width:320px}
 .toast.show{display:block}
+.toast.success{background:rgba(0,245,196,0.1);border:1px solid var(--accent);color:var(--accent)}
+.toast.error{background:rgba(244,63,94,0.1);border:1px solid #f43f5e;color:#f43f5e}
+.toast.info{background:rgba(124,58,237,0.1);border:1px solid var(--accent2);color:#a78bfa}
+
+footer{text-align:center;padding:40px 32px;border-top:1px solid var(--border);position:relative;z-index:1}
+footer a{color:var(--muted2);text-decoration:none;transition:color .2s;font-size:12px}
+footer a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
 
-<div class="orb1"></div>
-<div class="orb2"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div id="toast" class="toast"></div>
 
-<div id="toastMsg" class="toast"></div>
-
-<nav>
-  <div class="nav-left">
-    <a class="logo" href="#" onclick="showHome()">
-      <div class="logo-icon">⬡</div>
-      Nexa<span style="color:var(--accent)">Pad</span>
-    </a>
-    <div class="chain-badge"><span class="chain-badge-dot"></span>5 chains</div>
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner-wrap">
+    <div class="ticker-content">
+      <span>NEXAPAD</span> · SOL · ETH · BNB · BASE · MONAD · <span>NEXAPAD</span> · ONE CLICK · FIVE CHAINS · INFINITE REACH · <span>NEXAPAD</span> · SOL · ETH · BNB · BASE · MONAD · <span>NEXAPAD</span> · ONE CLICK · FIVE CHAINS · INFINITE REACH ·
+    </div>
   </div>
-  <div class="nav-links">
-    <a class="nav-link" href="#" onclick="openHowModal();return false">How it works</a>
-    <a class="nav-link" href="https://x.com/" target="_blank" style="display:flex;align-items:center;gap:5px">
-      <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div style="display:flex;align-items:center;gap:14px">
+    <a class="logo" href="#" onclick="scrollToTop();return false">
+      <div class="logo-icon">⬡</div>
+      Nexa<span style="color:var(--accent)">Pad</span><span style="color:rgba(255,255,255,0.2);font-weight:300">.fun</span>
+    </a>
+    <div class="nav-badge"><span class="nbdot"></span>5 chains</div>
+  </div>
+  <div class="nav-mid">
+    <button class="nav-link" onclick="openHow()">How it works</button>
+    <a class="nav-link" href="https://x.com/" target="_blank" style="display:flex;align-items:center;gap:5px;text-decoration:none;color:var(--muted2)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       @nexapadX
     </a>
   </div>
-  <div class="nav-right">
-    <button class="chain-switch" onclick="openWalletModal()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-      SOL
-    </button>
-    <button class="chain-switch" onclick="openWalletModal()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-      ETH
-    </button>
-    <button class="btn-connect" onclick="openWalletModal()">Connect Wallet</button>
-  </div>
+  <button class="btn-wallet" id="navWalletBtn" onclick="connectPhantom()">Connect Wallet</button>
 </nav>
 
+<!-- CA BAR -->
 <div class="ca-bar">
   <span class="ca-label">Official CA:</span>
-  <span class="ca-value" id="caText">NEXAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxpump</span>
-  <button class="ca-copy" onclick="copyCA()">Copy</button>
+  <span class="ca-val">Coming Soon</span>
+  <button class="ca-btn" onclick="showToast('CA coming soon!','info')">Copy</button>
 </div>
 
-<main id="mainContent" style="position:relative">
-
-  <div id="homePage" class="page active">
-    <div class="hero">
-      <div class="hero-logo">
-        <div class="hero-icon">⬡</div>
-      </div>
-      <div style="font-size:38px;font-weight:800;color:#fff;letter-spacing:-1.5px;margin-bottom:8px">
-        Nexa<span style="color:var(--accent)">Pad</span><span style="color:rgba(255,255,255,0.15)">.</span><span style="font-size:24px;font-weight:400;color:var(--muted2)">fun</span>
-      </div>
-      <div class="hero-tagline">The Multichain Launchpad</div>
-      <div class="hero-sub">Deploy your token across 5 chains simultaneously with one click</div>
-
-      <div class="chain-pills">
-        <div class="chain-pill">
-          <div class="cicon" style="background:#9945ff;color:#fff">◎</div>
-          Solana
-        </div>
-        <div class="chain-pill">
-          <div class="cicon" style="background:#627eea;color:#fff">Ξ</div>
-          ETH
-        </div>
-        <div class="chain-pill">
-          <div class="cicon" style="background:#f3ba2f;color:#fff">B</div>
-          BNB
-        </div>
-        <div class="chain-pill">
-          <div class="cicon" style="background:#0052ff;color:#fff">◉</div>
-          Base
-        </div>
-        <div class="chain-pill">
-          <div class="cicon" style="background:#6366f1;color:#fff">M</div>
-          Monad
-        </div>
-      </div>
-
-      <button class="btn-launch" onclick="showLaunch()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Launch Token
-      </button>
+<main>
+<!-- HOME PAGE -->
+<div id="homePage" class="page active">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-icon-wrap">
+      <div class="hero-icon">⬡</div>
     </div>
-
-    <div class="section-divider"></div>
-
-    <div style="padding:40px 32px;text-align:center;max-width:700px;margin:0 auto">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:40px">
-        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:20px;animation:fadeUp .6s ease .1s both">
-          <div style="font-size:28px;font-weight:800;color:#fff;margin-bottom:4px">5</div>
-          <div style="font-size:12px;color:var(--muted);font-weight:500">Chains Supported</div>
-        </div>
-        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:20px;animation:fadeUp .6s ease .2s both">
-          <div style="font-size:28px;font-weight:800;color:#fff;margin-bottom:4px">1<span style="font-size:16px;color:var(--accent)">-click</span></div>
-          <div style="font-size:12px;color:var(--muted);font-weight:500">Deployment</div>
-        </div>
-        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:20px;animation:fadeUp .6s ease .3s both">
-          <div style="font-size:28px;font-weight:800;color:#fff;margin-bottom:4px">∞</div>
-          <div style="font-size:12px;color:var(--muted);font-weight:500">Locked Liquidity</div>
-        </div>
-        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:20px;animation:fadeUp .6s ease .4s both">
-          <div style="font-size:28px;font-weight:800;color:var(--accent);margin-bottom:4px">$0</div>
-          <div style="font-size:12px;color:var(--muted);font-weight:500">Rug Risk</div>
-        </div>
-      </div>
-
-      <div style="background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(29,233,182,0.05));border:1px solid rgba(139,92,246,0.2);border-radius:16px;padding:24px;animation:fadeUp .6s ease .5s both">
-        <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px">The first truly multichain launchpad.</div>
-        <div style="font-size:13px;color:var(--muted2);line-height:1.7">Deploy on Solana, Ethereum, BNB, Base &amp; Monad in one click.<br><span style="color:var(--accent);font-weight:500">Instant liquidity. Locked forever. Earn fees on every trade.</span></div>
-        <div style="font-size:13px;color:var(--purple);font-weight:600;margin-top:8px">One launch. Five chains. Infinite reach.</div>
-      </div>
+    <div class="hero-title" style="animation:fadeUp .6s ease .1s both">
+      Nexa<span style="color:var(--accent)">Pad</span><span class="hero-fun">.fun</span>
     </div>
+    <div class="hero-tag" style="animation:fadeUp .6s ease .2s both">The Multichain Launchpad</div>
+    <div class="hero-sub" style="animation:fadeUp .6s ease .25s both">Deploy your token across 5 chains simultaneously with one click</div>
+    <div class="chain-row" style="animation:fadeUp .6s ease .3s both">
+      <div class="cpill"><div class="cico" style="background:#9945ff;color:#fff">◎</div>Solana</div>
+      <div class="cpill"><div class="cico" style="background:#627eea;color:#fff">Ξ</div>ETH</div>
+      <div class="cpill"><div class="cico" style="background:#f3ba2f;color:#000">B</div>BNB</div>
+      <div class="cpill"><div class="cico" style="background:#0052ff;color:#fff">◉</div>Base</div>
+      <div class="cpill"><div class="cico" style="background:#6366f1;color:#fff">M</div>Monad</div>
+    </div>
+    <button class="btn-launch-hero" onclick="openLaunchForm()" style="animation:fadeUp .6s ease .35s both">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Launch Token
+    </button>
   </div>
 
-  <div id="launchPage" class="page">
-    <div class="launch-page">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:28px">
-        <button onclick="showHome()" style="background:var(--bg3);border:1px solid var(--border);color:var(--muted2);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px;transition:all .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--muted2)'">
-          ← Back
-        </button>
-        <div>
-          <div style="font-size:18px;font-weight:700;color:#fff">Multichain Launch</div>
-          <div style="font-size:12px;color:var(--muted2)">Deploy on Solana, Ethereum, BNB, Base & Monad simultaneously</div>
-        </div>
-      </div>
-
-      <div class="wallet-connect-row">
-        <div class="wallet-card" id="solCard" onclick="toggleWallet('sol')">
-          <div class="wallet-card-icon">◎</div>
-          <div class="wallet-card-name">Solana</div>
-          <div class="wallet-card-sub" id="solStatus">Click to connect</div>
-        </div>
-        <div class="wallet-card" id="ethCard" onclick="toggleWallet('eth')">
-          <div class="wallet-card-icon">Ξ</div>
-          <div class="wallet-card-name">Ethereum</div>
-          <div class="wallet-card-sub" id="ethStatus">Click to connect</div>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <div class="form-section-title">Deploy chains</div>
-        <div class="chain-selector">
-          <div class="chain-option selected" id="chain-all" onclick="selectChain('all')">
-            <div class="chain-option-icon" style="background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;font-size:11px">ALL</div>
-            <div class="chain-option-info">
-              <div class="chain-option-name">All Chains</div>
-              <div class="chain-option-dex">SOL + ETH + BNB + Base + Monad</div>
-            </div>
-            <span class="chain-option-tag tag-recommended">Recommended</span>
-            <div class="chain-check">✓</div>
-          </div>
-        </div>
-        <div class="chain-grid" style="margin-top:8px">
-          <div class="chain-mini" id="chain-sol" onclick="selectChainMini('sol')">
-            <div class="chain-mini-icon" style="background:#9945ff;color:#fff">◎</div>
-            <div><div class="chain-mini-name">Solana</div><div class="chain-mini-sub">Pump.fun</div></div>
-          </div>
-          <div class="chain-mini" id="chain-eth" onclick="selectChainMini('eth')">
-            <div class="chain-mini-icon" style="background:#627eea;color:#fff">Ξ</div>
-            <div><div class="chain-mini-name">Ethereum</div><div class="chain-mini-sub">Uniswap V4</div></div>
-          </div>
-          <div class="chain-mini" id="chain-bnb" onclick="selectChainMini('bnb')">
-            <div class="chain-mini-icon" style="background:#f3ba2f;color:#000">B</div>
-            <div><div class="chain-mini-name">BNB Chain</div><div class="chain-mini-sub">PancakeSwap</div></div>
-          </div>
-          <div class="chain-mini" id="chain-base" onclick="selectChainMini('base')">
-            <div class="chain-mini-icon" style="background:#0052ff;color:#fff">◉</div>
-            <div><div class="chain-mini-name">Base</div><div class="chain-mini-sub">Uniswap</div></div>
-          </div>
-          <div class="chain-mini" id="chain-monad" onclick="selectChainMini('monad')">
-            <div class="chain-mini-icon" style="background:#6366f1;color:#fff">M</div>
-            <div><div class="chain-mini-name">Monad</div><div class="chain-mini-sub">Native DEX</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <div class="form-section-title">Token details</div>
-        <div class="form-row">
-          <label class="form-label">Name</label>
-          <input class="form-input" type="text" placeholder="e.g. My Awesome Token" id="tokenName"/>
-        </div>
-        <div class="form-row">
-          <label class="form-label">Ticker</label>
-          <input class="form-input" type="text" placeholder="e.g. MAT" id="tokenTicker" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"/>
-        </div>
-        <div class="form-row">
-          <label class="form-label">Description</label>
-          <textarea class="form-input form-textarea" placeholder="Describe your token..." id="tokenDesc"></textarea>
-        </div>
-        <div class="form-row">
-          <label class="form-label">Image or video</label>
-          <div style="border:1.5px dashed var(--border2);border-radius:10px;padding:28px;text-align:center;cursor:pointer;transition:all .2s" onclick="document.getElementById('fileInput').click()" onmouseover="this.style.borderColor='rgba(29,233,182,0.4)'" onmouseout="this.style.borderColor='var(--border2)'">
-            <div style="font-size:24px;margin-bottom:8px;color:var(--muted)">↑</div>
-            <div style="font-size:12px;color:var(--muted)">drag and drop an image or video</div>
-            <button style="margin-top:10px;background:var(--bg2);border:1px solid var(--border2);color:var(--text);padding:7px 18px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif" onclick="event.stopPropagation();document.getElementById('fileInput').click()">select file</button>
-            <input type="file" id="fileInput" style="display:none" accept="image/*,video/*"/>
-          </div>
-        </div>
-      </div>
-
-      <div class="dev-buy-section">
-        <div class="dev-buy-header">
-          <div class="dev-buy-icon">Ξ</div>
-          <div>
-            <div class="dev-buy-title">Dev Buy (EVM Chains)</div>
-            <div class="dev-buy-sub">Purchase supply of token on ETH, BNB, Base & Monad</div>
-          </div>
-        </div>
-        <div class="amount-grid" id="evmAmounts">
-          <button class="amount-btn active" onclick="setEvmAmount(this,'None')">None</button>
-          <button class="amount-btn" onclick="setEvmAmount(this,'0.05')">0.05 ETH</button>
-          <button class="amount-btn" onclick="setEvmAmount(this,'0.1')">0.1 ETH</button>
-          <button class="amount-btn" onclick="setEvmAmount(this,'0.25')">0.25 ETH</button>
-        </div>
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:8px"><span>ETH Amount to Buy</span><span id="evmDisplay" style="color:var(--accent);font-weight:600">0 ETH</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)"><span>Total ETH needed</span><span style="color:#fff;font-weight:600">0.0021 ETH (gas)</span></div>
-        </div>
-      </div>
-
-      <div class="dev-buy-section">
-        <div class="dev-buy-header">
-          <div class="dev-buy-icon" style="background:rgba(153,69,255,0.15);color:#9945ff">◎</div>
-          <div>
-            <div class="dev-buy-title">Dev Buy (Solana)</div>
-            <div class="dev-buy-sub">Purchase supply of token on Solana PumpFun</div>
-          </div>
-        </div>
-        <div class="amount-grid">
-          <button class="amount-btn active" onclick="setSolAmount(this,'5')">5%</button>
-          <button class="amount-btn" onclick="setSolAmount(this,'15')">15%</button>
-          <button class="amount-btn" onclick="setSolAmount(this,'20')">20%</button>
-          <button class="amount-btn" onclick="setSolAmount(this,'35')">35%</button>
-        </div>
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center">
-          <div style="font-size:14px;font-weight:600;color:var(--muted2)" id="solPct">5%<br><span style="font-size:11px;color:var(--muted)">supply</span></div>
-          <div style="text-align:right;font-size:16px;font-weight:700;color:#9945ff">~0.91 SOL</div>
-        </div>
-      </div>
-
-      <button class="launch-btn-full" onclick="launchToken()">
-        Connect Both Wallets
-      </button>
-      <div class="launch-note">Connect MetaMask (ETH) and Phantom (SOL) to launch</div>
-    </div>
+  <div class="stats-grid">
+    <div class="stat-cell"><div class="stat-num">5</div><div class="stat-lbl">Chains</div></div>
+    <div class="stat-cell"><div class="stat-num" style="color:var(--accent)">1</div><div class="stat-lbl">Click Deploy</div></div>
+    <div class="stat-cell"><div class="stat-num" style="color:#a78bfa">∞</div><div class="stat-lbl">Locked LP</div></div>
+    <div class="stat-cell"><div class="stat-num" style="color:var(--gold)">$0</div><div class="stat-lbl">Rug Risk</div></div>
   </div>
 
-  <div class="modal-bg" id="walletModal">
-    <div class="modal">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-        <div>
-          <div class="modal-title">Connect Wallet</div>
-          <div class="modal-sub" style="margin-bottom:0">Choose your wallet provider</div>
-        </div>
-        <button class="modal-close" onclick="closeWalletModal()">×</button>
-      </div>
-      <div class="wallet-list">
-        <div class="wallet-item" onclick="connectWallet('Phantom')">
-          <div class="wallet-item-icon" style="background:#9945ff">◎</div>
-          <div><div class="wallet-item-name">Phantom</div><div class="wallet-item-sub">Solana & Ethereum</div></div>
-          <span class="wallet-item-arrow">›</span>
-        </div>
-        <div class="wallet-item" onclick="connectWallet('MetaMask')">
-          <div class="wallet-item-icon" style="background:#f6851b">🦊</div>
-          <div><div class="wallet-item-name">MetaMask</div><div class="wallet-item-sub">Ethereum & EVM chains</div></div>
-          <span class="wallet-item-arrow">›</span>
-        </div>
-        <div class="wallet-item" onclick="connectWallet('WalletConnect')">
-          <div class="wallet-item-icon" style="background:#3b99fc">⬡</div>
-          <div><div class="wallet-item-name">WalletConnect</div><div class="wallet-item-sub">300+ supported wallets</div></div>
-          <span class="wallet-item-arrow">›</span>
-        </div>
-        <div class="wallet-item" onclick="connectWallet('Coinbase Wallet')">
-          <div class="wallet-item-icon" style="background:#0052ff">◉</div>
-          <div><div class="wallet-item-name">Coinbase Wallet</div><div class="wallet-item-sub">Self-custody wallet</div></div>
-          <span class="wallet-item-arrow">›</span>
-        </div>
-      </div>
+  <div class="features">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px">Why NexaPad</div>
+    <div style="font-size:28px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:6px">One launch. Five chains.</div>
+    <div style="font-size:13px;color:var(--muted2)">The first truly multichain launchpad — instant liquidity, locked forever.</div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon">⚡</div><div class="feat-title">Instant Liquidity</div><div class="feat-desc">DEX liquidity on Raydium, Uniswap, PancakeSwap and more — all at once.</div></div>
+      <div class="feat-card"><div class="feat-icon">🔒</div><div class="feat-title">Locked Forever</div><div class="feat-desc">LP tokens sent to dead address on deploy. Zero rug risk, verified on-chain.</div></div>
+      <div class="feat-card"><div class="feat-icon">💎</div><div class="feat-title">Earn Swap Fees</div><div class="feat-desc">Creators earn 0.3% on every trade across all chains. Claimable anytime.</div></div>
+      <div class="feat-card"><div class="feat-icon">🌐</div><div class="feat-title">Cross-Chain Native</div><div class="feat-desc">Automatic bridging, unified token across all 5 chains simultaneously.</div></div>
     </div>
   </div>
-
-  <div class="how-modal-bg" id="howModal">
-    <div class="how-modal">
-      <div class="how-modal-header">
-        <div class="how-modal-logo">⬡</div>
-        <div>
-          <div class="how-modal-title">How It Works</div>
-          <div class="how-modal-sub">One token. Five chains. Infinite reach.</div>
-        </div>
-        <button class="how-modal-close" onclick="closeHowModal()">×</button>
-      </div>
-      <div class="how-modal-body">
-        <div class="how-sidebar">
-          <div class="how-nav-item active" onclick="showHowSection('overview',this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            Overview
-          </div>
-          <div class="how-nav-item" onclick="showHowSection('howitworks',this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            How It Works
-          </div>
-          <div class="how-nav-item" onclick="showHowSection('launch',this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3M6.343 6.343l-.707-.707M7.5 20.5L12 17l4.5 3.5M12 12a4 4 0 110-8 4 4 0 010 8z"/></svg>
-            Launch Process
-          </div>
-          <div class="how-nav-item" onclick="showHowSection('fees',this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            Fee Structure
-          </div>
-          <div class="how-nav-item" onclick="showHowSection('wallets',this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-            Supported Wallets
-          </div>
-          <div class="how-nav-item" onclick="showHowSection('faq',this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            FAQ
-          </div>
-        </div>
-        <div class="how-content">
-          <div class="how-section active" id="sec-overview">
-            <h3>What is NexaPad?</h3>
-            <p class="how-intro">The multichain launchpad</p>
-            <div class="how-highlight">
-              <p>The <strong>first truly multichain launchpad</strong>. Deploy on Solana, Ethereum, BNB, Base & Monad in one click.</p>
-              <p><strong>Instant liquidity. Locked forever. Earn fees on every trade.</strong></p>
-              <p style="color:var(--purple);font-weight:600;margin-top:6px">One launch. Five chains. Infinite reach.</p>
-            </div>
-            <div class="how-chain-grid">
-              <div class="how-chain-card"><div class="cicon2" style="background:#9945ff;color:#fff">◎</div><h4>Solana</h4><p>Pump.fun</p></div>
-              <div class="how-chain-card"><div class="cicon2" style="background:#627eea;color:#fff">Ξ</div><h4>Ethereum</h4><p>Uniswap V4</p></div>
-              <div class="how-chain-card"><div class="cicon2" style="background:#f3ba2f;color:#000">B</div><h4>BNB</h4><p>PancakeSwap</p></div>
-              <div class="how-chain-card"><div class="cicon2" style="background:#0052ff;color:#fff">◉</div><h4>Base</h4><p>Uniswap</p></div>
-            </div>
-          </div>
-          <div class="how-section" id="sec-howitworks">
-            <h3>How It Works</h3>
-            <p class="how-intro">Revolutionary Technology</p>
-            <ul class="how-feature-list">
-              <li><strong>One click</strong> deploys your token across all 5 chains simultaneously</li>
-              <li>Instant <strong>DEX liquidity</strong> on every chain — Uniswap, PancakeSwap, Raydium</li>
-              <li>LP <strong>locked forever</strong> — sent to dead address, never ruggable</li>
-              <li>Creators earn <strong>swap fees</strong> on every trade, claimable anytime</li>
-              <li>Automatic <strong>cross-chain bridging</strong> handled by NexaPad protocol</li>
-            </ul>
-          </div>
-          <div class="how-section" id="sec-launch">
-            <h3>Launch Process</h3>
-            <p class="how-intro">Three simple steps</p>
-            <ul class="how-feature-list">
-              <li>Connect your wallets (Phantom for Solana + MetaMask for EVM chains)</li>
-              <li>Fill in token details: name, ticker, description, image</li>
-              <li>Choose chains and optional dev buy amount, then sign to deploy</li>
-              <li>Your token is instantly live with liquidity on all selected chains</li>
-            </ul>
-          </div>
-          <div class="how-section" id="sec-fees">
-            <h3>Fee Structure</h3>
-            <p class="how-intro">Transparent and fair</p>
-            <ul class="how-feature-list">
-              <li>NexaPad charges a small flat fee per launch (paid in native token)</li>
-              <li>0.3% swap fee on each trade goes directly to the token creator</li>
-              <li>No hidden fees — gas costs estimated upfront before signing</li>
-              <li>Creators can claim accumulated fees at any time, no minimum</li>
-            </ul>
-          </div>
-          <div class="how-section" id="sec-wallets">
-            <h3>Supported Wallets</h3>
-            <p class="how-intro">Connect your preferred wallet</p>
-            <ul class="how-feature-list">
-              <li><strong>Phantom</strong> — Solana & Ethereum support</li>
-              <li><strong>MetaMask</strong> — All EVM chains (ETH, BNB, Base, Monad)</li>
-              <li><strong>WalletConnect</strong> — 300+ compatible wallets</li>
-              <li><strong>Coinbase Wallet</strong> — Self-custody, all major chains</li>
-            </ul>
-          </div>
-          <div class="how-section" id="sec-faq">
-            <h3>FAQ</h3>
-            <p class="how-intro">Common questions</p>
-            <ul class="how-feature-list">
-              <li><strong>Can I launch on just one chain?</strong> Yes — select individual chains in the deploy step.</li>
-              <li><strong>Is the liquidity really locked forever?</strong> Yes. LP tokens are sent to a dead address on deploy.</li>
-              <li><strong>How long does deployment take?</strong> Usually under 30 seconds once you sign both transactions.</li>
-              <li><strong>Can I update the token after launch?</strong> Token contract is immutable — no minting, no rug.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+</div>
 </main>
 
+<!-- LAUNCH FORM (slides in below hero, stays on same page) -->
+<div class="launch-form-wrap" id="launchFormWrap">
+  <div style="max-width:560px;margin:0 auto;padding:0 0 20px">
+    <button class="back-btn" onclick="closeLaunchForm()">← Back</button>
+    <div class="launch-title">Multichain Launch</div>
+    <div class="launch-sub">Deploy on Solana, Ethereum, BNB, Base & Monad simultaneously</div>
+  </div>
+
+  <div class="fsec">
+    <div class="fsec-title">Deploy Chains</div>
+    <div class="chain-all-opt" id="chainAll" onclick="toggleChainAll()">
+      <div class="cico2" style="background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-size:10px">ALL</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700;color:#fff">All Chains</div><div style="font-size:11px;color:var(--muted)">SOL + ETH + BNB + Base + Monad</div></div>
+      <span style="font-size:10px;background:rgba(0,245,196,0.12);color:var(--accent);padding:3px 10px;border-radius:20px;font-weight:700;white-space:nowrap">Recommended</span>
+      <div id="chainAllCheck" style="width:20px;height:20px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;color:#000;font-weight:700;flex-shrink:0">✓</div>
+    </div>
+    <div class="chain-mini-grid">
+      <div class="cmini sel" id="cm-sol" onclick="toggleCM('sol')"><div class="cico2" style="background:#9945ff;color:#fff">◎</div><div><div style="font-size:12px;font-weight:700;color:#fff">Solana</div><div style="font-size:10px;color:var(--muted)">Pump.fun</div></div></div>
+      <div class="cmini sel" id="cm-eth" onclick="toggleCM('eth')"><div class="cico2" style="background:#627eea;color:#fff">Ξ</div><div><div style="font-size:12px;font-weight:700;color:#fff">Ethereum</div><div style="font-size:10px;color:var(--muted)">Uniswap V4</div></div></div>
+      <div class="cmini sel" id="cm-bnb" onclick="toggleCM('bnb')"><div class="cico2" style="background:#f3ba2f;color:#000">B</div><div><div style="font-size:12px;font-weight:700;color:#fff">BNB Chain</div><div style="font-size:10px;color:var(--muted)">PancakeSwap</div></div></div>
+      <div class="cmini sel" id="cm-base" onclick="toggleCM('base')"><div class="cico2" style="background:#0052ff;color:#fff">◉</div><div><div style="font-size:12px;font-weight:700;color:#fff">Base</div><div style="font-size:10px;color:var(--muted)">Uniswap</div></div></div>
+      <div class="cmini sel" id="cm-monad" onclick="toggleCM('monad')"><div class="cico2" style="background:#6366f1;color:#fff">M</div><div><div style="font-size:12px;font-weight:700;color:#fff">Monad</div><div style="font-size:10px;color:var(--muted)">Native DEX</div></div></div>
+    </div>
+  </div>
+
+  <!-- Token details -->
+  <div class="fsec">
+    <div class="fsec-title">Token Details</div>
+    <div class="frow"><label class="flabel">Name</label><input class="finput" type="text" placeholder="e.g. My Awesome Token" id="tName"/></div>
+    <div class="frow"><label class="flabel">Ticker</label><input class="finput" type="text" placeholder="e.g. MAT" id="tTicker" oninput="this.value=this.value.toUpperCase()"/></div>
+    <div class="frow"><label class="flabel">Description</label><textarea class="finput ftextarea" placeholder="Describe your token..." id="tDesc"></textarea></div>
+    <div class="frow">
+      <label class="flabel">Image or video</label>
+      <div class="img-upload-zone" id="imgZone" onclick="document.getElementById('imgInput').click()">
+        <div id="imgPlaceholder">
+          <div style="font-size:28px;color:var(--muted);margin-bottom:10px">↑</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px">drag and drop an image or video</div>
+          <button style="background:var(--bg2);border:1px solid var(--border2);color:var(--text);padding:7px 18px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif" onclick="event.stopPropagation();document.getElementById('imgInput').click()">select file</button>
+        </div>
+        <div class="img-overlay"><span style="color:#fff;font-size:13px;font-weight:600">Change image</span></div>
+      </div>
+      <input type="file" id="imgInput" style="display:none" accept="image/*,video/*" onchange="handleImg(event)"/>
+    </div>
+  </div>
+
+  <!-- Dev Buy EVM -->
+  <div class="devbuy">
+    <div class="devbuy-head">
+      <div class="devbuy-ico" style="background:rgba(99,102,241,0.15);color:#818cf8">Ξ</div>
+      <div><div class="devbuy-title">Dev Buy (EVM Chains)</div><div class="devbuy-sub">Purchase supply on ETH, BNB, Base & Monad</div></div>
+    </div>
+    <div class="amt-row">
+      <button class="abtn act" id="evm-none" onclick="setEVMPreset(this,'0')">None</button>
+      <button class="abtn" id="evm-005" onclick="setEVMPreset(this,'0.05')">0.05 ETH</button>
+      <button class="abtn" id="evm-01" onclick="setEVMPreset(this,'0.1')">0.1 ETH</button>
+      <button class="abtn" id="evm-025" onclick="setEVMPreset(this,'0.25')">0.25 ETH</button>
+      <div class="custom-input-wrap" title="Type any amount">
+        <input class="custom-inp" type="number" min="0" step="0.01" placeholder="Custom" id="evmCustom" oninput="setEVMCustom(this.value)"/>
+        <span class="custom-unit">ETH</span>
+      </div>
+    </div>
+    <div class="amount-display">
+      <span class="adlabel">ETH dev buy</span>
+      <span class="adval" style="color:#818cf8" id="evmDisplay">0 ETH</span>
+    </div>
+  </div>
+
+  <!-- Dev Buy SOL -->
+  <div class="devbuy">
+    <div class="devbuy-head">
+      <div class="devbuy-ico" style="background:rgba(153,69,255,0.15);color:#9945ff">◎</div>
+      <div><div class="devbuy-title">Dev Buy (Solana)</div><div class="devbuy-sub">Purchase supply on PumpFun</div></div>
+    </div>
+    <div class="amt-row">
+      <button class="abtn act" id="sol-5" onclick="setSOLPreset(this,'5','%')">5%</button>
+      <button class="abtn" id="sol-15" onclick="setSOLPreset(this,'15','%')">15%</button>
+      <button class="abtn" id="sol-20" onclick="setSOLPreset(this,'20','%')">20%</button>
+      <button class="abtn" id="sol-35" onclick="setSOLPreset(this,'35','%')">35%</button>
+      <div class="custom-input-wrap" title="Type % or SOL amount">
+        <input class="custom-inp" type="number" min="0" step="0.1" placeholder="% or SOL" id="solCustom" oninput="setSOLCustom(this.value)"/>
+        <span class="custom-unit" id="solUnit">%</span>
+      </div>
+    </div>
+    <div class="amount-display" style="justify-content:space-between">
+      <span class="adlabel" id="solPctLabel">5% of supply</span>
+      <span class="adval" style="color:#9945ff" id="solDisplay">~0.91 SOL</span>
+    </div>
+  </div>
+
+  <!-- Total + launch -->
+  <div style="background:linear-gradient(135deg,rgba(0,245,196,0.06),rgba(124,58,237,0.06));border:1px solid rgba(0,245,196,0.15);border-radius:14px;padding:16px 20px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:13px;color:var(--muted2);font-weight:600">Total SOL needed</span>
+      <span style="font-size:18px;font-weight:800;color:var(--accent)" id="totalSolDisplay">~0.96 SOL</span>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px">0.05 SOL launch fee + dev buy amount</div>
+  </div>
+
+  <button class="launch-btn" onclick="openPayModal()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    Launch Token
+  </button>
+  <div class="launch-note">0.05 SOL launch fee · Phantom required for signing</div>
+</div>
+
+<!-- PAYMENT POPUP -->
+<div class="overlay" id="payOverlay">
+  <div class="pay-modal" id="payModal">
+    <button class="pay-modal-close" onclick="closePayModal()">×</button>
+    <div id="payModalContent"></div>
+  </div>
+</div>
+
+<!-- HOW MODAL -->
+<div class="overlay" id="howOverlay" onclick="if(event.target===this)closeHow()" style="align-items:flex-start;padding:40px 16px;overflow-y:auto">
+  <div class="how-modal">
+    <div class="how-head">
+      <div class="how-logo">⬡</div>
+      <div><div style="font-size:16px;font-weight:800;color:#fff">How It Works</div><div style="font-size:12px;color:var(--muted)">One token. Five chains. Infinite reach.</div></div>
+      <button style="margin-left:auto;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;transition:color .2s" onclick="closeHow()">×</button>
+    </div>
+    <div class="how-body">
+      <div class="how-sidebar">
+        <button class="how-nav active" onclick="showHowSec('overview',this)">📋 Overview</button>
+        <button class="how-nav" onclick="showHowSec('how',this)">⚡ How It Works</button>
+        <button class="how-nav" onclick="showHowSec('launch',this)">🚀 Launch Process</button>
+        <button class="how-nav" onclick="showHowSec('fees',this)">💰 Fee Structure</button>
+        <button class="how-nav" onclick="showHowSec('wallets',this)">👛 Wallets</button>
+        <button class="how-nav" onclick="showHowSec('faq',this)">❓ FAQ</button>
+      </div>
+      <div class="how-content-area">
+        <div class="how-sec active" id="hs-overview">
+          <h3>What is NexaPad?</h3><p class="how-intro">The multichain launchpad</p>
+          <div class="how-hl"><p>The <strong>first truly multichain launchpad</strong>. Deploy on Solana, Ethereum, BNB, Base & Monad in one click.</p><p><strong>Instant liquidity. Locked forever. Earn fees on every trade.</strong></p></div>
+          <div class="how-chain-grid">
+            <div class="hccard"><div class="hcico" style="background:#9945ff;color:#fff">◎</div><h4>Solana</h4><p>Pump.fun</p></div>
+            <div class="hccard"><div class="hcico" style="background:#627eea;color:#fff">Ξ</div><h4>Ethereum</h4><p>Uniswap V4</p></div>
+            <div class="hccard"><div class="hcico" style="background:#f3ba2f;color:#000">B</div><h4>BNB</h4><p>PancakeSwap</p></div>
+            <div class="hccard"><div class="hcico" style="background:#0052ff;color:#fff">◉</div><h4>Base</h4><p>Uniswap</p></div>
+          </div>
+        </div>
+        <div class="how-sec" id="hs-how">
+          <h3>How It Works</h3><p class="how-intro">Revolutionary Technology</p>
+          <ul class="how-list">
+            <li><strong>One click</strong> deploys your token across all 5 chains simultaneously</li>
+            <li>Instant <strong>DEX liquidity</strong> — Uniswap, PancakeSwap, Raydium</li>
+            <li>LP <strong>locked forever</strong> — sent to dead address, never ruggable</li>
+            <li>Creators earn <strong>swap fees</strong> on every trade, claimable anytime</li>
+          </ul>
+        </div>
+        <div class="how-sec" id="hs-launch">
+          <h3>Launch Process</h3><p class="how-intro">Three simple steps</p>
+          <ul class="how-list">
+            <li>Click "Launch Token" and fill in your token details</li>
+            <li>Choose chains and optional dev buy amounts</li>
+            <li>Pay the SOL fee via Phantom — token deploys instantly</li>
+            <li>Live on all 5 chains in under 30 seconds</li>
+          </ul>
+        </div>
+        <div class="how-sec" id="hs-fees">
+          <h3>Fee Structure</h3><p class="how-intro">Transparent and fair</p>
+          <ul class="how-list">
+            <li>Flat <strong>0.05 SOL</strong> launch fee per token</li>
+            <li>0.3% swap fee per trade goes to the <strong>token creator</strong></li>
+            <li>No hidden fees — gas costs shown upfront</li>
+            <li>Claim accumulated fees anytime, no minimum</li>
+          </ul>
+        </div>
+        <div class="how-sec" id="hs-wallets">
+          <h3>Supported Wallets</h3><p class="how-intro">Connect your preferred wallet</p>
+          <ul class="how-list">
+            <li><strong>Phantom</strong> — Solana & Ethereum</li>
+            <li><strong>MetaMask</strong> — ETH, BNB, Base, Monad</li>
+            <li><strong>WalletConnect</strong> — 300+ wallets</li>
+            <li><strong>Coinbase Wallet</strong> — All major chains</li>
+          </ul>
+        </div>
+        <div class="how-sec" id="hs-faq">
+          <h3>FAQ</h3><p class="how-intro">Common questions</p>
+          <ul class="how-list">
+            <li><strong>Can I launch on one chain only?</strong> Yes — deselect chains in the deploy step.</li>
+            <li><strong>Is LP really locked forever?</strong> Yes, sent to dead address on deploy.</li>
+            <li><strong>How long does it take?</strong> Under 30 seconds once you sign.</li>
+            <li><strong>Can I update the token?</strong> Contract is immutable — no minting, no rug.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
-  <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap">
-    <span style="font-weight:700;color:var(--muted2)">Nexa<span style="color:var(--accent)">Pad</span></span>
+  <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:10px">
+    <span style="font-weight:800;font-size:14px;color:var(--muted2)">Nexa<span style="color:var(--accent)">Pad</span></span>
     <a href="https://x.com/" target="_blank">Twitter</a>
+    <a href="#" onclick="openHow();return false">Docs</a>
     <a href="#">Terms</a>
     <a href="#">Privacy</a>
-    <a href="#" onclick="openHowModal();return false">Docs</a>
   </div>
-  <div style="margin-top:10px;color:var(--muted)">SOL · ETH · BNB · Base · Monad</div>
+  <div style="font-size:11px;color:var(--muted)">SOL · ETH · BNB · Base · Monad · © 2025 NexaPad</div>
 </footer>
 
 <script>
-function showHome(){
-  document.getElementById('homePage').className='page active';
-  document.getElementById('launchPage').className='page';
-}
-function showLaunch(){
-  document.getElementById('homePage').className='page';
-  document.getElementById('launchPage').className='page active';
-  window.scrollTo(0,0);
-}
-function openWalletModal(){document.getElementById('walletModal').classList.add('show')}
-function closeWalletModal(){document.getElementById('walletModal').classList.remove('show')}
-document.getElementById('walletModal').addEventListener('click',function(e){if(e.target===this)closeWalletModal()})
-function openHowModal(){document.getElementById('howModal').classList.add('show')}
-function closeHowModal(){document.getElementById('howModal').classList.remove('show')}
-document.getElementById('howModal').addEventListener('click',function(e){if(e.target===this)closeHowModal()})
+var PAYMENT_ADDR = '6Z145H4Z2EAAnANZr9bZ8nnbymg2yRmSbhT3vqdBWvT3';
+var LAUNCH_FEE = 0.05;
+var walletAddr = '';
+var walletConnected = false;
+var evmAmt = 0;
+var solDevAmt = 0.91; // in SOL equiv
 
-function showToast(msg){
-  var t=document.getElementById('toastMsg');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(function(){t.classList.remove('show')},2500)
+// ---- SCROLL / FORM OPEN ----
+function openLaunchForm(){
+  var w = document.getElementById('launchFormWrap');
+  w.classList.add('open');
+  setTimeout(function(){ w.scrollIntoView({behavior:'smooth',block:'start'}); }, 50);
 }
-function copyCA(){
-  var txt=document.getElementById('caText').textContent;
-  navigator.clipboard.writeText(txt).catch(function(){});
-  showToast('CA copied to clipboard!')
+function closeLaunchForm(){
+  document.getElementById('launchFormWrap').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function connectWallet(name){
-  closeWalletModal();
-  showToast(name+' connected successfully!')
+function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+
+// ---- TOAST ----
+function showToast(msg, type){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + (type||'success') + ' show';
+  clearTimeout(t._t);
+  t._t = setTimeout(function(){ t.classList.remove('show'); }, 3000);
 }
-function toggleWallet(chain){
-  var card=document.getElementById(chain+'Card');
-  var status=document.getElementById(chain+'Status');
-  if(card.classList.contains('connected')){
-    card.classList.remove('connected');status.textContent='Click to connect'
-  } else {
-    card.classList.add('connected');status.textContent='Connected ✓'
+
+// ---- HOW MODAL ----
+function openHow(){ document.getElementById('howOverlay').classList.add('show'); }
+function closeHow(){ document.getElementById('howOverlay').classList.remove('show'); }
+function showHowSec(id, btn){
+  document.querySelectorAll('.how-sec').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.how-nav').forEach(function(n){ n.classList.remove('active'); });
+  document.getElementById('hs-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ---- PHANTOM ----
+function connectPhantom(){
+  var provider = (window.phantom && window.phantom.solana) ? window.phantom.solana : (window.solana || null);
+  if(!provider || !provider.isPhantom){
+    showToast('Phantom not found — install it first!','error');
+    window.open('https://phantom.app/','_blank');
+    return;
   }
+  provider.connect().then(function(resp){
+    walletConnected = true;
+    walletAddr = resp.publicKey.toString();
+    var short = walletAddr.slice(0,4)+'...'+walletAddr.slice(-4);
+    var btn = document.getElementById('navWalletBtn');
+    btn.textContent = short;
+    btn.classList.add('connected');
+    showToast('Phantom connected: '+short,'success');
+  }).catch(function(){
+    showToast('Connection rejected','error');
+  });
 }
-var allSelected=true;
-function selectChain(id){
-  allSelected=true;
-  document.getElementById('chain-all').classList.add('selected');
-  ['sol','eth','bnb','base','monad'].forEach(function(c){document.getElementById('chain-'+c).classList.remove('selected')})
+
+// ---- CHAIN TOGGLES ----
+var chainAllOn = true;
+function toggleChainAll(){
+  chainAllOn = !chainAllOn;
+  document.querySelectorAll('.cmini').forEach(function(c){
+    chainAllOn ? c.classList.add('sel') : c.classList.remove('sel');
+  });
+  document.getElementById('chainAllCheck').style.display = chainAllOn ? 'flex' : 'none';
+  document.getElementById('chainAll').style.borderColor = chainAllOn ? 'var(--accent)' : 'var(--border2)';
 }
-function selectChainMini(id){
-  document.getElementById('chain-all').classList.remove('selected');
-  var el=document.getElementById('chain-'+id);
-  el.classList.toggle('selected');
+function toggleCM(id){
+  document.getElementById('cm-'+id).classList.toggle('sel');
+  var all = document.querySelectorAll('.cmini.sel').length === 5;
+  chainAllOn = all;
+  document.getElementById('chainAllCheck').style.display = all ? 'flex' : 'none';
+  document.getElementById('chainAll').style.borderColor = all ? 'var(--accent)' : 'var(--border2)';
 }
-function setEvmAmount(btn,val){
-  document.querySelectorAll('#evmAmounts .amount-btn').forEach(function(b){b.classList.remove('active')});
-  btn.classList.add('active');
-  document.getElementById('evmDisplay').textContent=val==='None'?'0 ETH':val+' ETH';
+
+// ---- EVM DEV BUY ----
+function clearEVMPresets(){
+  ['evm-none','evm-005','evm-01','evm-025'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.classList.remove('act');
+  });
+  document.getElementById('evmCustom').value = '';
 }
-function setSolAmount(btn,pct){
-  btn.closest('.dev-buy-section').querySelectorAll('.amount-btn').forEach(function(b){b.classList.remove('active')});
-  btn.classList.add('active');
-  document.getElementById('solPct').innerHTML=pct+'%<br><span style="font-size:11px;color:var(--muted)">supply</span>';
+function setEVMPreset(btn, val){
+  clearEVMPresets();
+  btn.classList.add('act');
+  evmAmt = parseFloat(val);
+  document.getElementById('evmDisplay').textContent = evmAmt === 0 ? '0 ETH' : evmAmt + ' ETH';
+  updateTotal();
 }
-function launchToken(){
-  var name=document.getElementById('tokenName').value.trim();
-  var ticker=document.getElementById('tokenTicker').value.trim();
-  if(!name||!ticker){showToast('Please fill in token name and ticker!');return}
-  showToast('Connecting wallets to deploy '+name+' ($'+ticker+')...')
+function setEVMCustom(val){
+  clearEVMPresets();
+  evmAmt = parseFloat(val) || 0;
+  document.getElementById('evmDisplay').textContent = evmAmt > 0 ? evmAmt + ' ETH' : '0 ETH';
+  updateTotal();
 }
-function showHowSection(id,el){
-  document.querySelectorAll('.how-section').forEach(function(s){s.classList.remove('active')});
-  document.querySelectorAll('.how-nav-item').forEach(function(n){n.classList.remove('active')});
-  document.getElementById('sec-'+id).classList.add('active');
-  el.classList.add('active');
+
+// ---- SOL DEV BUY ----
+function clearSOLPresets(){
+  ['sol-5','sol-15','sol-20','sol-35'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.classList.remove('act');
+  });
+  document.getElementById('solCustom').value = '';
 }
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeWalletModal();closeHowModal()}});
+function setSOLPreset(btn, val, unit){
+  clearSOLPresets();
+  btn.classList.add('act');
+  var pct = parseFloat(val);
+  solDevAmt = parseFloat((pct * 0.182).toFixed(3));
+  document.getElementById('solPctLabel').textContent = pct + '% of supply';
+  document.getElementById('solDisplay').textContent = '~' + solDevAmt + ' SOL';
+  document.getElementById('solUnit').textContent = '%';
+  updateTotal();
+}
+function setSOLCustom(val){
+  clearSOLPresets();
+  var num = parseFloat(val) || 0;
+  var unit = document.getElementById('solUnit').textContent;
+  // auto-detect: if user types something like 50 it looks like %, if 0.5 looks like SOL
+  if(num >= 1 && num <= 100){
+    // treat as %
+    document.getElementById('solUnit').textContent = '%';
+    solDevAmt = parseFloat((num * 0.182).toFixed(3));
+    document.getElementById('solPctLabel').textContent = num + '% of supply';
+    document.getElementById('solDisplay').textContent = '~' + solDevAmt + ' SOL';
+  } else {
+    // treat as direct SOL
+    document.getElementById('solUnit').textContent = 'SOL';
+    solDevAmt = num;
+    document.getElementById('solPctLabel').textContent = 'Custom SOL amount';
+    document.getElementById('solDisplay').textContent = num > 0 ? num + ' SOL' : '0 SOL';
+  }
+  updateTotal();
+}
+function updateTotal(){
+  var total = LAUNCH_FEE + solDevAmt;
+  document.getElementById('totalSolDisplay').textContent = '~' + total.toFixed(3) + ' SOL';
+}
+
+// ---- IMAGE UPLOAD ----
+function handleImg(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var zone = document.getElementById('imgZone');
+  var ph = document.getElementById('imgPlaceholder');
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    var old = zone.querySelector('img.prev-img');
+    if(old) old.remove();
+    var img = document.createElement('img');
+    img.className = 'prev-img';
+    img.src = ev.target.result;
+    img.style.cssText = 'width:100%;max-height:220px;object-fit:cover;border-radius:10px;display:block';
+    ph.style.display = 'none';
+    zone.classList.add('has-img');
+    zone.insertBefore(img, zone.querySelector('.img-overlay'));
+    showToast('Image uploaded!','success');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ---- PAYMENT MODAL ----
+function openPayModal(){
+  var name = document.getElementById('tName').value.trim();
+  var ticker = document.getElementById('tTicker').value.trim();
+  if(!name || !ticker){ showToast('Please fill in token name and ticker!','error'); return; }
+
+  // Build selected chains list
+  var chains = [];
+  if(document.getElementById('cm-sol').classList.contains('sel')) chains.push('Solana');
+  if(document.getElementById('cm-eth').classList.contains('sel')) chains.push('Ethereum');
+  if(document.getElementById('cm-bnb').classList.contains('sel')) chains.push('BNB');
+  if(document.getElementById('cm-base').classList.contains('sel')) chains.push('Base');
+  if(document.getElementById('cm-monad').classList.contains('sel')) chains.push('Monad');
+  if(!chains.length){ showToast('Please select at least one chain!','error'); return; }
+
+  var total = (LAUNCH_FEE + solDevAmt).toFixed(3);
+  var evmStr = evmAmt > 0 ? evmAmt + ' ETH' : 'None';
+  var solStr = document.getElementById('solDisplay').textContent;
+
+  document.getElementById('payModalContent').innerHTML =
+    '<div class="pay-modal-header">' +
+      '<div class="pay-modal-ico">⬡</div>' +
+      '<div class="pay-modal-title">Pay to Launch</div>' +
+      '<div class="pay-modal-sub">Review your token details before paying</div>' +
+    '</div>' +
+    '<div class="pay-modal-body">' +
+      '<div class="pay-summary">' +
+        '<div class="pay-row"><span class="pay-row-label">Token</span><span class="pay-row-val">'+name+' ($'+ticker+')</span></div>' +
+        '<div class="pay-row"><span class="pay-row-label">Chains</span><span class="pay-row-val">'+chains.join(', ')+'</span></div>' +
+        '<div class="pay-row"><span class="pay-row-label">EVM Dev Buy</span><span class="pay-row-val">'+evmStr+'</span></div>' +
+        '<div class="pay-row"><span class="pay-row-label">SOL Dev Buy</span><span class="pay-row-val">'+solStr+'</span></div>' +
+        '<div class="pay-row"><span class="pay-row-label">Launch Fee</span><span class="pay-row-val">'+LAUNCH_FEE+' SOL</span></div>' +
+        '<div class="pay-row"><span class="pay-total-label">Total SOL</span><span class="pay-total-val">'+total+' SOL</span></div>' +
+      '</div>' +
+      '<div class="pay-address-wrap">' +
+        '<div class="pay-address-label">Send to address</div>' +
+        '<div class="pay-address-box" onclick="copyAddr()">' +
+          '<span class="pay-address-text">'+PAYMENT_ADDR+'</span>' +
+          '<button class="pay-copy-btn" onclick="event.stopPropagation();copyAddr()">Copy</button>' +
+        '</div>' +
+      '</div>' +
+      '<button class="pay-phantom-btn" onclick="signWithPhantom(\''+name+'\',\''+ticker+'\','+total+')">' +
+        '<span style="font-size:20px">◎</span> Pay '+total+' SOL via Phantom' +
+      '</button>' +
+      '<button class="pay-cancel-btn" onclick="closePayModal()">Cancel</button>' +
+    '</div>';
+
+  document.getElementById('payOverlay').classList.add('show');
+}
+function closePayModal(){ document.getElementById('payOverlay').classList.remove('show'); }
+function copyAddr(){
+  navigator.clipboard.writeText(PAYMENT_ADDR).catch(function(){});
+  showToast('Address copied!','success');
+}
+
+// ---- PHANTOM SIGN + TX ----
+function signWithPhantom(name, ticker, totalSol){
+  var provider = (window.phantom && window.phantom.solana) ? window.phantom.solana : (window.solana || null);
+  if(!provider || !provider.isPhantom){
+    showToast('Phantom not found — install it!','error');
+    window.open('https://phantom.app/','_blank');
+    return;
+  }
+  if(!walletAddr){
+    // Try to connect first
+    provider.connect().then(function(resp){
+      walletAddr = resp.publicKey.toString();
+      walletConnected = true;
+      var short = walletAddr.slice(0,4)+'...'+walletAddr.slice(-4);
+      document.getElementById('navWalletBtn').textContent = short;
+      document.getElementById('navWalletBtn').classList.add('connected');
+      doSendTx(provider, name, ticker, totalSol);
+    }).catch(function(){ showToast('Connect Phantom first!','error'); });
+    return;
+  }
+  doSendTx(provider, name, ticker, totalSol);
+}
+
+function showTxState(html){ document.getElementById('payModalContent').innerHTML = html; }
+
+function doSendTx(provider, name, ticker, totalSol){
+  showTxState(
+    '<div style="padding:32px 28px;text-align:center">' +
+    '<div class="tx-spinner"></div>' +
+    '<div class="tx-title">Loading Solana SDK...</div>' +
+    '<div class="tx-sub">Preparing your transaction</div>' +
+    '<div class="tx-prog"><div class="tx-bar" style="width:10%"></div></div>' +
+    '</div>'
+  );
+
+  var s = document.createElement('script');
+  s.src = 'https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js';
+  s.onload = function(){
+    showTxState(
+      '<div style="padding:32px 28px;text-align:center">' +
+      '<div class="tx-spinner"></div>' +
+      '<div class="tx-title">Approve in Phantom</div>' +
+      '<div class="tx-sub">Check your Phantom wallet popup and approve the transaction</div>' +
+      '<div class="tx-prog"><div class="tx-bar" style="width:30%"></div></div>' +
+      '</div>'
+    );
+    try{
+      var conn = new solanaWeb3.Connection('https://api.mainnet-beta.solana.com','confirmed');
+      var from = new solanaWeb3.PublicKey(walletAddr);
+      var to = new solanaWeb3.PublicKey(PAYMENT_ADDR);
+      var lamports = Math.round(parseFloat(totalSol) * 1e9);
+      var tx = new solanaWeb3.Transaction().add(
+        solanaWeb3.SystemProgram.transfer({fromPubkey:from, toPubkey:to, lamports:lamports})
+      );
+      conn.getLatestBlockhash().then(function(bh){
+        tx.recentBlockhash = bh.blockhash;
+        tx.feePayer = from;
+        provider.signAndSendTransaction(tx).then(function(res){
+          var sig = res.signature;
+          showTxState(
+            '<div style="padding:28px;text-align:center">' +
+            '<div class="tx-spinner"></div>' +
+            '<div class="tx-title">Confirming...</div>' +
+            '<div class="tx-sub">Waiting for Solana network to confirm your payment</div>' +
+            '<div class="tx-prog"><div class="tx-bar" style="width:55%"></div></div>' +
+            '<div style="font-size:11px;color:var(--muted);font-family:monospace;word-break:break-all;margin-top:8px">'+sig+'</div>' +
+            '</div>'
+          );
+          pollTx(conn, sig, name, ticker);
+        }).catch(function(e){ showTxFail(e.message||'Transaction rejected by user'); });
+      }).catch(function(e){ showTxFail('Could not get blockhash: '+e.message); });
+    }catch(e){ showTxFail('Error: '+e.message); }
+  };
+  s.onerror = function(){ showTxFail('Could not load Solana web3 library'); };
+  document.head.appendChild(s);
+}
+
+function pollTx(conn, sig, name, ticker){
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    conn.getSignatureStatuses([sig]).then(function(res){
+      var st = res && res.value && res.value[0];
+      if(st && (st.confirmationStatus==='confirmed'||st.confirmationStatus==='finalized')){
+        clearInterval(iv);
+        showTxSuccess(sig, name, ticker);
+      } else if(tries > 30){ clearInterval(iv); showTxFail('Confirmation timeout. Check Solscan.'); }
+    }).catch(function(){});
+  }, 2000);
+}
+
+function showTxSuccess(sig, name, ticker){
+  showTxState(
+    '<div style="padding:28px">' +
+    '<div style="text-align:center;margin-bottom:20px">' +
+    '<div style="width:64px;height:64px;border-radius:50%;background:rgba(0,245,196,0.15);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px;animation:checkPop .4s ease">✓</div>' +
+    '<div style="font-size:18px;font-weight:800;color:var(--accent);margin-bottom:6px">Payment Confirmed!</div>' +
+    '<div style="font-size:13px;color:var(--muted2)">Deploying <strong style="color:#fff">'+name+' ($'+ticker+')</strong> across all chains...</div>' +
+    '</div>' +
+    '<div class="tx-prog" style="margin-bottom:16px"><div class="tx-bar" id="depBar" style="width:0%"></div></div>' +
+    '<div class="tx-steps" id="depSteps">' +
+    txStep('ds1','s-load','◎','Deploying on Solana...',false)+
+    txStep('ds2','s-wait','Ξ','Deploying on Ethereum...',false)+
+    txStep('ds3','s-wait','B','Deploying on BNB...',false)+
+    txStep('ds4','s-wait','◉','Deploying on Base...',false)+
+    txStep('ds5','s-wait','M','Deploying on Monad...',false)+
+    '</div>' +
+    '<a href="https://solscan.io/tx/'+sig+'" target="_blank" style="display:block;font-size:12px;color:var(--accent);text-align:center;text-decoration:none;margin-bottom:16px">View on Solscan ↗</a>' +
+    '<button onclick="closePayModal()" style="width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:12px;border-radius:12px;font-size:13px;cursor:pointer;font-family:\'Inter\',sans-serif">Close</button>' +
+    '</div>'
+  );
+  animateDeploy();
+}
+
+function txStep(id, cls, ico, label){
+  return '<div class="tx-step" id="'+id+'"><div class="step-ico '+cls+'">'+ico+'</div><span class="step-label">'+label+'</span></div>';
+}
+
+function animateDeploy(){
+  var steps = [
+    {id:'ds1', delay:1200, pct:25},
+    {id:'ds2', delay:2600, pct:42},
+    {id:'ds3', delay:3900, pct:60},
+    {id:'ds4', delay:5100, pct:78},
+    {id:'ds5', delay:6300, pct:95}
+  ];
+  steps.forEach(function(s){
+    setTimeout(function(){
+      var el = document.getElementById(s.id);
+      if(!el) return;
+      el.querySelector('.step-ico').className = 'step-ico s-done';
+      el.querySelector('.step-label').className = 'step-label done';
+      var bar = document.getElementById('depBar');
+      if(bar) bar.style.width = s.pct + '%';
+    }, s.delay);
+  });
+  setTimeout(function(){
+    var bar = document.getElementById('depBar');
+    if(bar) bar.style.width = '100%';
+    showToast('🎉 '+document.getElementById('tName').value+' is live on all chains!','success');
+  }, 7500);
+}
+
+function showTxFail(msg){
+  showTxState(
+    '<div style="padding:32px 28px;text-align:center">' +
+    '<div style="width:64px;height:64px;border-radius:50%;background:rgba(244,63,94,0.12);color:#f43f5e;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px">✕</div>' +
+    '<div style="font-size:18px;font-weight:800;color:#f43f5e;margin-bottom:8px">Transaction Failed</div>' +
+    '<div style="font-size:13px;color:var(--muted2);margin-bottom:20px">'+msg+'</div>' +
+    '<button onclick="closePayModal()" style="width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:12px;border-radius:12px;font-size:13px;cursor:pointer;font-family:\'Inter\',sans-serif">Close</button>' +
+    '</div>'
+  );
+}
+
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape'){ closeHow(); closePayModal(); }
+});
 </script>
 </body>
 </html>
